@@ -1,1 +1,182 @@
 
+\section{Soundness}
+\begin{definition}[Preference and thresholds]
+    $max_C = \{c: c,c' \in C, \text{ s.t. if } c' \succeq c,  c \succeq c'\}$. $\tau_\sigma$ is an arbitrary threshold set. $c \sim c'$ is $c \succeq c' \text{ and } c' \succeq c$ and $c \succ c'$ is $c \succeq c' \text{ and } c' \not\succeq c$. 
+
+   \begin{enumerate}
+   
+        \item  $\succeq$ itself enjoys the following properties:
+        \begin{enumerate}
+            \item it is a reflexive, transitive, and total relation
+            \item For $c = c_1 \sqcup c_2, \text{ if } c_2 \succ  \varnothing  \text{ (resp.\ } \varnothing \succ c_2) \text{ and }  c_1 \succ \varnothing \text{ (r.\ } \varnothing \succ c_1), \text{then }  c_1 = c_2 \text{ or } c_1 \sqsubseteq c \text{ or } c_2 \sqsubseteq c \text{ or }  c' \in max_{\{c_1,c_2\}}, c \succ c' \text{ (r.\ } c' \succ c)\quad\text{(additive linearity)}$
+            \item For $c = c_1 \sqcup c_2, \text{ if } c_2 \sim \varnothing, \text{ then } c \sim c_1\qquad\qquad  \text{(empty baseline)}$
+            \item For $c = c_1 \sqcup c_2 \text{ and } c_3, \text{ if } c_3 \sim c_2, \text{ then } c' = c_1 \sqcup c_3 \sim c, \text{ and if } c_3 \succ c_2 \text{ (resp.\ } c_2 \succ c_3), \text{ then } c' = c_1 \sqcup c_3 \succ c \text{ (resp.\ } c \succ c' = c_1 \sqcup c_3)\quad\quad\quad\text{(replacement linearity)}$
+        \end{enumerate}
+        \begin{itemize}
+            \item[]  $\succeq$ represents outcomes on the extremities; it can be broken into two relations, $\succeq_\sigma$ and $\succeq_{\overline{\sigma}}$, each having $\varnothing$ as its minimal element. For $\succeq_{\overline{\sigma}}$, the order has to be inverted: (i) if $c \succeq c'$, then $c' \succeq_{\overline{\sigma}} c$, (ii) if $\varnothing \succ c$, then $c \succ_{\overline{\sigma}} \varnothing$, and (iii) if $c \sim \varnothing$ or $c \succ \varnothing$, then $c \sim_{\overline{\sigma}} \varnothing$. $\succeq$ can always be recovered from $\succeq_\sigma$ and $\succeq_{\overline{\sigma}}$ (and $c \sim \varnothing$ iff $c \sim_\sigma \varnothing$ and $c \sim_{\overline{\sigma}} \varnothing$). $\succeq_\sigma$ and $\succeq_{\overline{\sigma}}$ respect \textit{unidirectionality of reasons}: each case can only be ranked above $\varnothing$ by one.
+        \end{itemize}
+\item The interactions between $\succeq_\sigma$ and $\tau_\sigma$ are as follows:
+        \begin{enumerate}
+            \item for any $c,c' \in C$, if $c \in \tau_\sigma$, and $c' \succeq_\sigma c$, then $c' \in \tau_\sigma\qquad\text{(threshold property)}$
+            \item $\tau_\sigma \subseteq\{c : c \succeq_\sigma c' \text{ or } c' \succeq_\sigma c\}\qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad\text{(inclusion)}$
+
+        \end{enumerate}
+
+        \end{enumerate}
+        We only consider non-vacuous models. 
+
+
+\underline{\textit{Corrections from the published version, relevant for the listed axioms and their soundness:}}
+\begin{enumerate}
+    \item Replacement linearity is adapted.
+    \item The operator $\A \succeq \B$ should be defined as: $c \models \A \succeq \B $ iff for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, either (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ or $c' \sim_{\sigma, \overline{\sigma}} \varnothing$, or (ii) $c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$, or (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, and $c_1 \succeq_\sigma c_2$.
+    \item In addition, we correct the error from the paper where $\neg$ is used in two different ways. Write $\neg$ for classical negation, as before. Introduce, in addition, negations of operators $\A \nearrow \sigma$ and $(\A \succeq \B)$, i.e. $\!\A \nearrow \sigma$ and $\!(\A \succeq \B)$, read as \textit{$\A$ does not support $\sigma$} and \textit{$\A$ is at least as strong of a reason as $\B$}
+    \begin{enumerate}
+        \item $\!(\A \nearrow \sigma)$ then means that \textit{for all $c$, s.t. $c \Vdash \A$, $c \notin [\sigma]^{+}$}.
+        \item$\!(\A \succeq \B)$, on the other hand, means that for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, the conditions for $\A \succeq \B$ do not hold.
+    \end{enumerate}  
+    This now requires a change of the axiomatization. ($\nearrow$Neg) is changed and ($\!$Neg$\nearrow$) and ($\!$Neg$\succeq$) are added, while ($\succeq$Comp) is removed. $\A^\varnothing$ is now defined with $\!$: $\A^\varnothing =_{def} \!(\A \nearrow \sigma) \land \!(\A \nearrow \overline{\sigma})$. Also, $\A \succ \B$ is defined as $\A \succeq \B \land \!(\B \succeq \A)$. $\A \sim \B$ is defined as $\A \sim \B =_{def} \A \succeq \B \land \B \succeq \A$, as before.
+\end{enumerate}
+
+We will demonstrate the validity of the axioms from the list.
+
+\end{definition}
+The following axioms are then sound for the system with the two operators ($\!(\A \nearrow \sigma)$ and $\!(\A \succeq \B)$) added on top of the initial ones, together with the  \textit{Axioms and rules of classical logic}.
+\begin{figure}[h]
+\begin{flushleft}
+{\small
+$\begin{array}[t]{@{}l}
+(\nearrow \text{Ext}): \A \nearrow \sigma \leftrightarrow \B \nearrow \sigma, \text{when } \A \VvdashR\Vvdash \B  \\[1em]
+(\succ \text{LExt}): \A \succ \B \leftrightarrow \C \succ \B, \text{ when } \A \VvdashR\Vvdash \C\\[1em]
+(\succ \text{RExt}): \A \succ \B \leftrightarrow \A \succ \C, \text{ when } \B \VvdashR\Vvdash \C\\[1em]
+(\! \text{ Add}): \!(\A \nearrow \sigma) \land\text{ }  \!(\B \nearrow \sigma) \rightarrow  \!(\A \land \B \nearrow \sigma)\\[1em]
+(\nearrow \text{Add}): \A \nearrow \sigma \land \!(\B \nearrow \overline{\sigma}) \rightarrow \A \land \B \nearrow \sigma\\[1em]
+(\nearrow \text{Distr}): \A  \lor \B\nearrow \sigma \leftrightarrow \A \nearrow \sigma \land \B \nearrow \sigma\\[1em]
+(\nearrow \text{Neg}): \A \nearrow \sigma \rightarrow \!(\A \nearrow \overline{\sigma})\\[1em]
+(\! \text{Neg}\nearrow): \!(\A \nearrow \sigma) \rightarrow \neg(\A \nearrow \sigma)
+\end{array}
+\hfill
+\begin{array}[t]{l}
+(\! \text{Neg}\succeq): \!(\A \succeq \B) \rightarrow \neg(\A \succeq \B)\\[1em]
+(\rightarrowtail to \nearrow): \A \rightarrowtail \sigma \rightarrow \A \nearrow \sigma\\[1em]
+(\rightarrowtail \text{Add}): \A \rightarrowtail \sigma \land \!(\B \nearrow \overline{\sigma})\rightarrow \A \land \B \rightarrowtail \sigma\\[1em]
+(\rightarrowtail \text{Distr}): \A  \lor \B\rightarrowtail \sigma \leftrightarrow \A \rightarrowtail \sigma \land \B \rightarrowtail \sigma\\[1em]
+(\succeq \text{Tran}): \A \succeq \B \land \B \succeq \C \rightarrow \A \succeq \C\\[1em]
+(\rightarrowtail \text{Rem}): \A  \land \B\rightarrowtail \sigma \land \!(\B \nearrow \sigma) \rightarrow \A \rightarrowtail \sigma\\[1em]
+(\succeq \text{Rem}): \A \land \B \nearrow \sigma \land \!(\B \nearrow \sigma) \rightarrow \A \succ \B\\[1em]
+(\varnothing \text{ to} \sim): (\A \land \B)^\varnothing \rightarrow \A \sim \B
+\end{array}$
+}
+\end{flushleft}
+\caption{Sound axioms for the two-level support logic. $Axioms$ is this set with axioms for classical logic.}
+    \label{fig:axioms}
+\end{figure}
+\begin{enumerate}
+    \item $(\nearrow \text{Ext}): \A \nearrow \sigma \leftrightarrow \B \nearrow \sigma, \text{when } \A \VvdashR\Vvdash \B$.
+    \begin{proof}
+        Because of $\A \nearrow \sigma$, we have that $[\A]^{+} \subseteq [\sigma]^{+}$. Because also $\A \VvdashR\Vvdash \B$,  $[\A]^{+} = [\B]^{+}$ and thus also $[\B]^{+} \subseteq [\sigma]^{+}$, as desired. The other direction is parallel.
+    \end{proof}
+    \item $(\succ \text{LExt}): \A \succ \B \leftrightarrow \C \succ \B, \text{when } \A \VvdashR\Vvdash \C$.
+    \begin{proof}
+       Left-to-right. $\A \succ \B$ can be defined as $\A \succeq \B \land \!(\B \succeq \A)$. The latter means that it holds for all $c_1 \Vdash \B$ and $c_2 \Vdash \A$ that if (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, then $c' \not\succ_\sigma \varnothing$ and $c' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (ii) $c_2 \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and if (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, then $c_1 \not\succeq_\sigma c_2$. But given $\A \VvdashR\Vvdash \C$, $\!(\B \succeq \C)$ also holds for because $[\A]^{+} = [\C]^{+}$. Also, given $\A \succeq \B$, we have, for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, if (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, then $c' \succ_\sigma \varnothing$ and $c' \sim_{\sigma, \overline{\sigma}} \varnothing$, or (ii) $c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$, and if (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, then $c_1 \succeq_\sigma c_2$. Same as before, given $\A \VvdashR\Vvdash \C$, $\C \succeq \B$ also holds, giving $\C \succeq \B \land \!(\B \succeq \C)$, which is precisely $\C \succ \B$. 
+Right-to-left is parallel.  \end{proof}
+    \item $(\succ \text{RExt}): \A \succ \B \leftrightarrow \A \succ \C, \text{ when } \B \VvdashR\Vvdash \C$.
+    \begin{proof}
+        Left-to-right. $\A \succ \B$ can be defined as $\A \succeq \B \land \!(\B \succeq \A)$. This means that it holds for all $c_1 \Vdash \B$ and $c_2 \Vdash \A$, if (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, then $c' \not\succ_\sigma \varnothing$ and $c' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (ii) $c_2 \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and if (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, then $c_1 \not\succeq_\sigma c_2$. But given $\B \VvdashR\Vvdash \C$, $\!(\C \succeq \A)$ also holds for because $[\A]^{+} = [\C]^{+}$. Also, given $\A \succeq \B$, we have, for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, if (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, then $c' \succ_\sigma \varnothing$ and $c' \sim_{\sigma, \overline{\sigma}} \varnothing$, or (ii) $c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$, and if (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, then $c_1 \succeq_\sigma c_2$. Same as before, given $\B \VvdashR\Vvdash \C$, $\A \succeq \C$ also holds, giving $\A \succeq \C \land \!(\C \succeq \A)$, which is precisely $\C \succ \B$. 
+Right-to-left is parallel.  \end{proof}
+    \item $(\! \text{ Add}): \!(\A \nearrow \sigma) \land\text{ }\!(\B \nearrow \sigma) \rightarrow \!(\A \land \B \nearrow \sigma)$.
+    \begin{proof}
+     Taking  $\!(\A \nearrow \sigma)$ and $\!(\B \nearrow \sigma)$, assume that $\neg \!(\A \land \B \nearrow \sigma)$. This means that for some $c \in [\A \land \B]^{+}$, $c \in [\sigma]^{+}$. But for all $c'$, s.t. $c' \in [\A]^{+}$, either $c' \in [\overline{\sigma}]^{+}$ or $c'$ in neither and so $c' \sim \varnothing$. Same for $c'' \in [\B]^{+}$. But then, by additive linearity and empty baseline, either $c = c' \sqcup c'' \in [\overline{\sigma}]^{+}$ or $c = c' \sqcup c'' \sim \varnothing$. In both cases, it cannot be that  $c \in [\sigma]^{+}$: contradiction, so it must be that $\!(\A \land \B \nearrow \sigma)$.
+        \end{proof}
+    \item $(\nearrow \text{Add}): \A \nearrow \sigma \land \!(\B \nearrow \overline{\sigma}) \rightarrow \A \land \B \nearrow \sigma$.
+    \begin{proof}
+       Given $\A \nearrow \sigma$, we have $[\A]^{+} \subseteq [\sigma]^{+}$. Given $\!\B \nearrow \sigma$, we that all $[\B]^{+} \cap [\overline{\sigma}]^{+} = \emptyset$. This, by totality, means that for all $c \in [\B]^{+}$, either $c \in [\sigma]^{+}$ or $c \sim \varnothing$. In the first case, by additive linearity, also for $c'' = c \sqcup c'$, where $c' \in [\A]^{+}$, $c'' \in [\A \land \B]^{+}$ and $c'' \in [\sigma]^{+}$. In the second case, by empty baseline, also $c'' \in [\A \land \B]^{+}$ and $c'' \in [\sigma]^{+}$, since $c'' \sim c'$, where $c' \in [\A]^{+}$. So it must be that $[\A \land \B]^{+} \subseteq [\sigma]^{+}$ and so $\A \land \B \nearrow \sigma$, as desired. 
+    \end{proof}
+    \item $(\nearrow \text{Distr}): \A  \lor \B\nearrow \sigma \leftrightarrow \A \nearrow \sigma \land \B \nearrow \sigma$.
+    \begin{proof}
+        Left-to-right. Given $\A \lor \B \nearrow \sigma$, we have $[\A \lor \B]^{+} \subseteq [\sigma]^{+}$. By the semantic condition for $\A \lor \B$, for $c \in [\A \lor \B]^{+}$, either $c \in [\A]^{+}$, $c \in [\B]^{+}$, or $\exists c_1,c_2$, s.t. $c = c_1 \sqcup c_2$ and $c_1 \in [\A]^{+}$ and $c_2 \in [\B]^{+}$. Note that in the first two cases, it must hold that $\A \nearrow \sigma$ and $\B \nearrow \sigma$. In the third case, if, w.l.o.g., $c_1 \in [\A]^{+}$, also $c_1 \in [\A \lor \B]^{+}$, meaning that if $c_1 \not\in[\sigma]^{+}$, then also $\A \lor \B \nearrow \sigma$ cannot hold, even though it was assumed. So, indeed, $\A \nearrow \sigma$.
+
+Right-to-left. Given $\A \nearrow \sigma$ and $\B \nearrow \sigma$, we have that $[\A]^{+} \in  [\sigma]^{+}$ and $[\B]^{+} \in  [\sigma]^{+}$. But by the semantic condition for $\A \lor \B$, for $c \in [\A \lor \B]^{+}$, either $c \in [\A]^{+}$, $c \in [\B]^{+}$, or $\exists c_1,c_2$, s.t. $c = c_1 \sqcup c_2$ and $c_1 \in [\A]^{+}$ and $c_2 \in [\B]^{+}$. In the first two cases, by the semantic condition of the disjunction, since (w.l.o.g.) $c \in [\A]^{+}$, also $c \in [\A \lor \B]^{+}$ and given $c_1 \in [\sigma]^{+}$, we obtain the desired result. In the case where $\exists c_1,c_2$, s.t. $c = c_1 \sqcup c_2$ and $c_1 \in [\A]^{+}$ and $c_2 \in [\B]^{+}$, by additive linearity we have that $c\succ_\sigma c_1,c_2$, meaning that $c \succ_\sigma \varnothing$, so also $\A \lor \B \nearrow \sigma$.\end{proof}
+    \item $(\nearrow \text{Neg}): \A \nearrow \sigma \rightarrow \!(\A \nearrow \overline{\sigma})$.
+    \begin{proof}
+        Assume that $\A \nearrow \sigma$, meaning that $[\A]^{+} \subseteq [\sigma]^{+}$, so $c \in [\A]^{+} \succ_{\sigma} \varnothing$. Note that by the definition of the relation, it must be that $c \in [\A]^{+} \sim_{\overline{\sigma}} \varnothing$, giving $[\A]^{+} \cap [\overline{\sigma}]^{+} = \emptyset$ and so $!(\A \nearrow \overline{\sigma})$, as desired.
+    \end{proof}
+    \item $(\! \text{Neg}\nearrow):\!(\A \nearrow \sigma) \rightarrow \neg(\A \nearrow \sigma)$.
+    \begin{proof}
+        Given $\!(\A \nearrow \sigma)$, it must be that $c \in [\A]^{+} \cap [\sigma]^{+} = \varnothing$, while both sets are non-empty. But then it holds holds that $c \in [\A]^{+} \not\subseteq [\sigma]^{+} $ and so $\neg(\A \nearrow \sigma)$. 
+    \end{proof}
+    \item $(\! \text{Neg} \succeq): \!(\A \succeq \B) \rightarrow \neg(\A \succeq \B)$.
+    \begin{proof}
+        Given $\!(\A \succeq \B)$, it must hold that for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, either (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, $c' \not\succ_\sigma \varnothing$ and $c' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (ii) $c_2 \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, and $c_1 \not\succeq_\sigma c_2$. But then, given that the models are non-vacuous, the condition is also validated for \textit{some} $c_1,c_2$ and so $\neg(\A \succeq \B)$, as desired.
+    \end{proof}
+    \item $(\rightarrowtail to \nearrow): \A \rightarrowtail \sigma \rightarrow \A \nearrow \sigma$.
+    \begin{proof}
+        Assume that $\A \rightarrowtail \sigma$, meaning that $[\A]^{+} \in \tau_\sigma$. But by the inclusion property, also $[\A]^{+} \subseteq [\sigma]^{+}$ and so $\A \nearrow \sigma$.
+    \end{proof}
+    \item $(\rightarrowtail \text{Add}): \A \rightarrowtail \sigma \land \!(\B \nearrow \overline{\sigma})\rightarrow \A \land \B \rightarrowtail \sigma$.
+    \begin{proof}
+        Assume that $\A \rightarrowtail \sigma$, meaning that $[\A]^{+} \in \tau_\sigma$. Also, given $\!(\B \nearrow \overline{\sigma})$ and totality, for $c \in [\B]^{+}$, either $c \in [\sigma]^{+}$ and so $c \succ_\sigma \varnothing$ or $c \sim_{\sigma, \overline{\sigma}} \varnothing$. In the first case, by additive linearity, $c'' = c \sqcup c'$, where $c' \in[\A]^{+}$, $c'' \succ_\sigma c’$ and so by the threshold property, also $c'' \in \tau_\sigma$, as desired. In the second case, by empty baseline, $c'' \sim_\sigma c'$ and so by the threshold property, $c'' \in \tau_\sigma$, as desired. So either way, $\A \land \B \rightarrowtail \sigma$. 
+    \end{proof}
+    \item $(\rightarrowtail \text{Distr}): \A  \lor \B\rightarrowtail \sigma \leftrightarrow \A \rightarrowtail \sigma \land \B \rightarrowtail \sigma$.
+    \begin{proof}
+        Left-to-right. Given $\A \lor \B \rightarrowtail \sigma$, we have $[\A \lor \B]^{+} \in \tau_\sigma$. By the semantic condition for $\A \lor \B$, for $c \in [\A \lor \B]^{+}$, either $c \in [\A]^{+}$, $c \in [\B]^{+}$, or $\exists c_1,c_2$, s.t. $c = c_1 \sqcup c_2$ and $c_1 \in [\A]^{+}$ and $c_2 \in [\B]^{+}$. Note that in the first two cases, it must hold that $\A \rightarrowtail \sigma$ and $\B \rightarrowtail \sigma$. In the third case, if, w.l.o.g., $c_1 \in [\A]^{+}$, also $c_1 \in [\A \lor \B]^{+}$, meaning that if $c_1 \not\in \tau_\sigma$, then also $\A \lor \B \rightarrowtail \sigma$ cannot hold, even though it was assumed. So, indeed, $\A \rightarrowtail \sigma$.
+
+Right-to-left. Given $\A \rightarrowtail \sigma$ and $\B \rightarrowtail \sigma$, we have that $[\A]^{+} \in  \tau_\sigma$ and $[\B]^{+} \in  \tau_\sigma$. But by the semantic condition for $\A \lor \B$, for $c \in [\A \lor \B]^{+}$, either $c \in [\A]^{+}$, $c \in [\B]^{+}$, or $\exists c_1,c_2$, s.t. $c = c_1 \sqcup c_2$ and $c_1 \in [\A]^{+}$ and $c_2 \in [\B]^{+}$. In the first two cases, by the semantic condition of the disjunction, since (w.l.o.g.) $c \in [\A]^{+}$, also $c \in [\A \lor \B]^{+}$ and given $c_1 \in \tau_\sigma$, we obtain the desired result. In the case where $\exists c_1,c_2$, s.t. $c = c_1 \sqcup c_2$ and $c_1 \in [\A]^{+}$ and $c_2 \in [\B]^{+}$, by additive linearity we have that $c\succ_\sigma c_1,c_2$. Then, by the threshold property, since $c_1,c_2 \in \tau_\sigma$, also $c \in \tau_\sigma$ and so $\A \lor \B \rightarrowtail \sigma$ either way.
+    \end{proof}
+    \item $(\succeq \text{Tran}): \A \succeq \B \land \B \succeq \C \rightarrow \A \succeq \C$.
+      \begin{proof}
+        Given $\A \succeq \B$, it holds that for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, either (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ or $c' \sim_{\sigma, \overline{\sigma}} \varnothing$, or (ii) $c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$, or (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, and $c_1 \succeq_\sigma c_2$. Given $\B \succeq \C$, it holds, for all $c_2 \Vdash \B$ and $c_3 \Vdash \C$, either (i) $c_2 \Vdash \sigma$ and $c_3 \Vdash \overline{\sigma}$, and for $c'' = c_2 \sqcup c_3$, $c'' \succ_\sigma \varnothing$ or $c'' \sim_{\sigma, \overline{\sigma}} \varnothing$, or (ii) $c_3 \sim_{\sigma, \overline{\sigma}} \varnothing$, or (iii) $c_2 \Vdash \sigma, c_3 \Vdash \sigma$, and $c_2 \succeq_\sigma c_3$. Assume, towards a contradiction, that $\neg(\A \succeq \C)$. This would mean that for all $c_1 \Vdash \A$ and $c_3 \Vdash \C$, either (i) $c_1 \Vdash \sigma$ and $c_3 \Vdash \overline{\sigma}$, and for $c''' = c_1 \sqcup c_3$, $c''' \not\succ_\sigma \varnothing$ and $c''' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (ii) $c_3 \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (iii) $c_1 \Vdash \sigma, c_3 \Vdash \sigma$, and $c_1 \not\succeq_\sigma c_3$. Now, we have the following cases (w.l.o.g.):
+\begin{itemize}
+    \item $c_1 \Vdash \sigma$, $c_2 \Vdash \overline{\sigma}$, $c_3 \Vdash \sigma$. Given $\A \succeq \B$, it must be that, for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ or $c' \sim_{\sigma, \overline{\sigma}} \varnothing$. Given $\B \succeq \C$, it must be that for all $c_2 \Vdash \B$ and $c_3 \Vdash \C$, for $c'' = c_2 \sqcup c_3$, $c'' \succ_{\overline{\sigma}} \varnothing$ or $c'' \sim_{\sigma, \overline{\sigma}} \varnothing$. Finally, given $\neg(\A \succeq \C)$, it must be that $c_1 \not\succeq_\sigma c_3$, meaning that $c_3 \succ_\sigma c_1$. Consider the following cases:
+    \begin{enumerate}
+        \item Case (1): for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ and for $c'' = c_2 \sqcup c_3$, $c'' \succ_{\overline{\sigma}} \varnothing$. Note that, since $c_3 \succ_\sigma c_1$, also $c_3 \succ c_1$. By replacement linearity, since $c'' = c_2 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$ and $c_3 \succ c_1$, we have that $c'' = c_3 \sqcup c_2 \succ c' = c_1 \sqcup c_2 $. But then, $\varnothing \succ c'$, which is in contradiction with the assumption that $c' = c_1 \sqcup c_2 \succ_\sigma \varnothing$.
+        \item Case (2): for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ and for $c'' = c_2 \sqcup c_3$, $c'' \sim_{\sigma, \overline{\sigma}} \varnothing$. By replacement linearity, since $c'' = c_2 \sqcup c_3 \sim_{\sigma, \overline{\sigma}} \varnothing$ and $c_3 \succ_\sigma c_1$, this means that $c'' = c_2 \sqcup c_3 \succ c' = c_1 \sqcup c_2 $, meaning that $\varnothing \succ c' = c_1 \sqcup c_2 $. But this is in contradiction with the assumption that $c' = c_1 \sqcup c_2\succ_\sigma \varnothing$, i.e. $c' = c_1 \sqcup c_2\succ \varnothing$.
+        \item Case (3): for $c' = c_1 \sqcup c_2$, $c' \sim_{\sigma, \overline{\sigma}} \varnothing$ and for $c'' = c_2 \sqcup c_3$, $c'' \succ_{\overline{\sigma}} \varnothing$. By replacement linearity, given $c'' = c_2 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$ and $c_3 \succ_\sigma c_1$, it must be that $c'' = c_2 \sqcup c_3 \succ c' = c_1 \sqcup c_2$, meaning that $\varnothing \succ c'$, which contradicts the assumption that $c' = c_1 \sqcup c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$.
+        \item Case (4): for $c' = c_1 \sqcup c_2$, $c' \sim_{\sigma, \overline{\sigma}} \varnothing$ and for $c'' = c_2 \sqcup c_3$, $c'' \sim_{\sigma, \overline{\sigma}} \varnothing$. By replacement linearity, given $c'' = c_2 \sqcup c_3 \sim_{\sigma, \overline{\sigma}} \varnothing$ and $c_3 \succ_\sigma c_1$, we have that $c' = c_1 \sqcup c_2 \succ c'' \sim \varnothing$, contradicting the assumption that  $c' = c_1 \sqcup c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$.
+    \end{enumerate}
+    \item $c_1 \Vdash \sigma$, $c_2 \Vdash \overline{\sigma}$, $c_3 \Vdash \overline{\sigma}$. Given $\A \succeq \B$, it must be that, for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ or $c' \sim_{\sigma, \overline{\sigma}} \varnothing$. Given $\B \succeq \C$, it must be that $c_2 \succeq_{\overline{\sigma}} c_3$. Given $\neg(\A \succeq \C)$, we have that for $c''' = c_1 \sqcup c_3$, $c''' \not\succ_\sigma \varnothing$ and $c''' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, meaning that $c''' \succ_{\overline{\sigma}} \varnothing$. We have two cases for $c' = c_1 \sqcup c_2$: (1) $c' \succ_\sigma \varnothing$ and (2) $c' \sim_{\sigma, \overline{\sigma}} \varnothing$. 
+    \begin{enumerate}
+        \item Take first that (1) $c' = c_1 \sqcup c_2 \succ_\sigma \varnothing$. Note that since $c_2 \succeq_{\overline{\sigma}} c_3$, we either (A) have that $c_3 \succ c_2$ and so, by replacement linearity, $c''' = c_1 \sqcup c_3 \succ c_1 \sqcup c_2$; in particular, $c''' = c_1 \sqcup c_3 \succ_\sigma c_1 \sqcup c_2$. But this means that also $c''' \succ_\sigma \varnothing$, which is in contradiction with the assumption that $c''' \not\succ_\sigma \varnothing$. Or (B) we have that also $c_3 \succeq_{\overline{\sigma}} c_2$, i.e. $c_3 \sim c_2$. But then, by replacement linearity, $c''' = c_1 \sqcup c_3 \sim c_1 \sqcup c_2$, meaning, in particular, that $c''' \succ_\sigma \varnothing$, which is in contradiction with the assumption that $c''' \not\succ_\sigma \varnothing$. 
+        \item Then take that (2) $c' = c_1 \sqcup c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$. Note that since $c_2 \succeq_{\overline{\sigma}} c_3$, we either (A) have that $c_3 \succ c_2$ or (B) that also $c_3 \succeq_{\overline{\sigma}} c_2$, i.e. $c_3 \sim c_2$.
+        \begin{enumerate}
+            \item In case (A), by replacement linearity, since  $c' = c_1 \sqcup c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$ and $c_3 \succ c_2$, we have that $c''' = c_1 \sqcup c_3  \succ c' = c_1 \sqcup c_2$, meaning, given that $c' = c_1 \sqcup c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$, that $c''' \succ_\sigma \varnothing$, contradicting the assumption that $c''' \not\succ_\sigma \varnothing$. 
+            In case (B), by replacement linearity, since $c' = c_1 \sqcup c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$ and $c_3 \sim c_2$, also $c''' = c_1 \sqcup c_3 \sim_{\sigma, \overline{\sigma}} \varnothing$. But this is in contradiction to the assumption that $c''' \not\sim_{\sigma, \overline{\sigma}} \varnothing$. 
+        \end{enumerate} 
+    \end{enumerate}
+    \item $c_1 \Vdash \sigma$, $c_2 \Vdash \sigma$, $c_3 \Vdash \overline{\sigma}$. Given $\A \succeq \B$, it must be that $c_1 \succeq_\sigma c_2$. Given $\B \succeq \C$, it must be that  for $c'' = c_2 \sqcup c_3$, $c'' \succ_\sigma \varnothing$ or $c'' \sim_{\sigma, \overline{\sigma}} \varnothing$. Given $\neg(\A \succeq \C)$, we have that for $c''' = c_1 \sqcup c_3$, $c''' \not\succ_\sigma \varnothing$ and $c''' \not\sim_{\sigma, \overline{\sigma}} \varnothing$. Since $c''' \not\succ_\sigma \varnothing$ and $c''' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, we have, by totality, that $c''' = c_1 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$. 
+    \begin{enumerate}
+        \item Take, first, that $c'' \succ_\sigma \varnothing$. Note that we have that $c_1 \succeq_\sigma c_2$. Then, we have two cases, (1) also $c_1 \succeq_\sigma c_2$, i.e. $c_1 \sim_\sigma c_2$, and (2) $c_1 \not\succeq_\sigma c_2$, i.e. $c_1 \succ c_2$.
+    \begin{enumerate}
+        \item (1) case: $c_1 \sim_\sigma c_2$. We also have that $c_2 \succ_\sigma c_3$. But then, by transitivity, also $c_1 \succ_\sigma c_3$. We have that $c''' = c_1 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$. But then, by replacement linearity, since $c_1 \sim_\sigma c_2$, $c'' = c_2 \sqcup c_3 \sim c'''$ and so $c'' \succ_{\overline{\sigma}} \varnothing$ by transitivity, which is a contradiction with the assumption that $c'' \succ_\sigma \varnothing$.
+        \item (2) case $c_1 \succ c_2$. But given that $c'' = c_2 \sqcup c_3$, $c'' \succ_\sigma \varnothing$, it must be, by replacement linearity, that $c''' = c_1 \sqcup c_3$, $c''' \succ_\sigma c''$, which is a contradiction with $c''' = c_1 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$.
+    \end{enumerate}
+    \item Then, take that $c'' = c_2 \sqcup c_3 \sim_{\sigma, \overline{\sigma}} \varnothing$. Note that we have that $c_1 \succeq_\sigma c_2$, giving, again, two cases: (1) also $c_1 \succeq_\sigma c_2$, i.e. $c_1 \sim_\sigma c_2$, and (2) $c_1 \not\succeq_\sigma c_2$, i.e. $c_1 \succ c_2$.  
+    \begin{enumerate}
+        \item In case (1), by replacement linearity, $c''' = c_1 \sqcup c_3 \sim c''$. But this is contradictory with the assumption that $c''' = c_1 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$.
+        \item In case (2), $c_1 \succ c_2$. But then, if $c''' = c_1 \sqcup c_3 \succ_{\overline{\sigma}} \varnothing$ was indeed the case, we would have, by replacement linearity, that $c''' \succ c''$, which is contradictory with $c'' = c_2 \sqcup c_3 \sim_{\sigma, \overline{\sigma}} \varnothing$. 
+    \end{enumerate}
+    \end{enumerate}  
+    \item $c_1 \Vdash \sigma$, $c_2 \Vdash \sigma$, $c_3 \Vdash \sigma$. Given $\A \succeq \B$, it must be that $c_1 \succeq_\sigma c_2$. Given $\B \succeq \C$, it must be that $c_2 \succeq_\sigma c_3$. But by transitivity, $c_1 \succeq_\sigma c_3$, which is a contradiction with $\neg(\A \succeq \C)$.
+    \item It cannot be that $c_1 \not\Vdash \sigma,c_1 \not\Vdash \overline{\sigma}$ and $c_2 \Vdash \sigma$ or $c_2 \Vdash \overline{\sigma}$ because otherwise, (ii) of $\A \succeq \B$ would not hold.
+    \item It cannot be that $c_2 \not\Vdash \sigma,c_2 \not\Vdash \overline{\sigma}$ and $c_3 \Vdash \sigma$ or $c_3 \Vdash \overline{\sigma}$ because otherwise, (ii) of $\B \succeq \C$ would not hold.
+    \item It cannot be that $c_3 \not\Vdash \sigma,c_3 \not\Vdash \overline{\sigma}$ because this would lead to a contradiction for (ii) of $\neg(\A \succeq \C)$. Because of that reason, it, in particular,  cannot be that $c_1 \not\Vdash \sigma,c_1 \not\Vdash \overline{\sigma}$, $c_2 \not\Vdash \sigma,c_2 \not\Vdash \overline{\sigma}$, and $c_3 \not\Vdash \sigma,c_3 \not\Vdash \overline{\sigma}$
+\end{itemize}
+We observe that all cases lead to a contradiction. This means that it cannot be that $\A \succeq \B$ and $\B \succeq \C$, while $\neg(\A \succeq \C)$. Thus, $\A \succeq \C$, as desired.
+\end{proof}
+    \item $(\rightarrowtail \text{Rem}): \A  \land \B\rightarrowtail \sigma \land \!(\B \nearrow \sigma) \rightarrow \A \rightarrowtail \sigma$.
+    \begin{proof}
+        $\A \land \B \rightarrowtail \sigma$ means that $[\A \land \B]^{+} \in \tau_\sigma$. Since $\!(\B \nearrow \sigma)$, it must be that for all $c \in [\B]^{+}$, by totality, either $c \in [\overline{\sigma}]^{+}$ or $c \sim \varnothing$. In the second case, by empty baseline, $c’ \in [\A \land \B]^{+}$, $c'' \in [\A]^{+}$, $c'' \sim c’$, and so by the threshold property, $c'' \in \tau_\sigma$, as desired. In the first case, consider first, towards a contradiction, that for $c'' \in [\A]^{+}$, $c'' \in [\overline{\sigma}]^{+}$ or $c'' \sim \varnothing$. In the latter case, by empty baseline, $c' \in [\A \land \B]^{+}$, $c' = c \sqcup c''$, $c \sim c'$ and so $\A \land \B \nearrow \overline{\sigma}$, which is a contradiction. In the former case, by additive linearity, $\A \land \B \nearrow \overline{\sigma}$, which is also contradictory. So it must be that $c'' \in [\sigma]^{+}$. To show now is that it must be that $c'' \in \tau_\sigma$. But note that since $c'' \in [\sigma]^{+}$ and  $c \in [\overline{\sigma}]^{+}$, we have, given the definition of the relation, that $c'' \succ_\sigma c$, and so, by replacement linearity (picking $c'' = c'' \sqcup c''$ with $c'' \Vdash \A$), $c'' \succ c'$, where $c’ \in [\A \land \B]^{+}$. But then, by the threshold property, also $c'' \in \tau_\sigma$, as desired, and so $\A \rightarrowtail \sigma$.
+        \end{proof}
+    \item $(\succeq \text{Rem}): \A \land \B \nearrow \sigma \land \!(\B \nearrow \sigma) \rightarrow \A \succ \B$.
+    \begin{proof}
+       $\A \succ \B$ is defined as $\A \succeq \B \land \!(\B \succeq \A)$. It is to be shown that the conditions of both hold. $\A \succeq \B$ would mean that for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, either (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$ or $c' \sim_{\sigma, \overline{\sigma}} \varnothing$, or (ii) $c_2 \sim_{\sigma, \overline{\sigma}} \varnothing$, or (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, and $c_1 \succeq_\sigma c_2$. $\neg(\B \succeq \A)$ would mean that for all $c_1 \Vdash \A$ and $c_2 \Vdash \B$, if (i) $c_1 \Vdash \sigma$ and $c_2 \Vdash \overline{\sigma}$, and for $c' = c_1 \sqcup c_2$, $c' \not\succ_\sigma \varnothing$ and $c' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, and (ii) $c_2 \not\sim_{\sigma, \overline{\sigma}} \varnothing$, or (iii) $c_1 \Vdash \sigma, c_2 \Vdash \sigma$, and $c_1 \not\succeq_\sigma c_2$. 
+
+Take then $\A \land \B \nearrow \sigma$, which means that $[\A \land \B]^{+} \subseteq [\sigma]^{+}$. Since $\!(\B \nearrow \sigma)$, it must be that $[\B]^{+} \cap [\sigma]^{+} = \emptyset$. Thus, by totality, for all $c \in [\B]^{+}$, either $c \in [\overline{\sigma}]^{+}$ or $c \notin [\sigma]^{+}$ and $c \notin [\overline{\sigma}]^{+}$. Consider first $c \in [\B]^{+} \subseteq [\overline{\sigma}]^{+}$. We have that there is a $c'$, s.t. $c'' = c \sqcup c'$, where $c' \in [\A]^{+}$ and we know, by the assumption, that $c'' \in [\A \land \B]^{+} \subseteq [\sigma]^{+}$. Now consider $c'$. It must be that $c' \in [\A]^{+} \subseteq [\sigma]^{+}$, since otherwise, by additive linearity or empty baseline, respectively, $c'' \in [\A \land \B]^{+} \subseteq [\overline{\sigma}]^{+}$, contradicting the assumption. But then, clause (i) for $\!(\B \succeq \A)$ is respected, i.e.  $c \Vdash \overline{\sigma}$ and $c' \Vdash \sigma$, and for $c' = c_1 \sqcup c_2$, then $c' \not\succ_{\overline{\sigma}} \varnothing$ and $c' \not\sim_{\sigma, \overline{\sigma}} \varnothing$. So take the case where $c \in [\B]^{+} \not\subseteq [\sigma]^{+}$ but also $c \in [\B]^{+} \not\subseteq [\overline{\sigma}]^{+}$. But then, it must be that $c \in [\A]^{+} \subseteq [\sigma]^{+}$, since otherwise, $[\A \land \B]^{+} \subseteq [\overline{\sigma}]^{+}$ or $[\A \land \B]^{+} \not\subseteq [\sigma]^{+}$ and $[\A \land \B]^{+} \not\subseteq [\overline{\sigma}]^{+}$, by additive linearity or empty baseline, respectively, which would be, again, a contradiction. But then, (i) of $\!(\B \succeq \A)$ is respected, since $c' \succ_\sigma \varnothing$ and so $c' \not\sim_{\sigma, \overline{\sigma}} \varnothing$, as desired. (iii) is fulfilled because we know, by ($\nearrow$Add) that, given $\A \land \B \nearrow \sigma \land \!(\B \nearrow \sigma)$, we have $\A \nearrow \sigma$, so (iii) cannot arise. Also (ii) is fulfilled (falsified) by the fact that $\A \nearrow \sigma$, so it cannot be that $c' \sim_{\sigma,\overline{\sigma}})$. What is still to be shown is that $\A \succeq \B$. Again, note that we know, by ($\nearrow$Add) that, given $\A \land \B \nearrow \sigma \land \!(\B \nearrow \sigma)$, we have $\A \nearrow \sigma$. So the case (iii) of $\A \succeq \B$ can be ignored. But note that we also have, by the assumption of $\A \land \B \nearrow \sigma$, that indeed $c' = c_1 \sqcup c_2$, $c' \succ_\sigma \varnothing$, as desired for case (i). Case (ii) can arise when $[\B]^{+} \not\subseteq [\sigma]^{+}$ and $[\B]^{+} \not\subseteq [\overline{\sigma}]^{+}$.  This concludes that $\A \succeq \B$, as desired, and thus all together $\A \succeq \B \land \!(\B \succeq \A)$, meaning that $\A \succ \B$.\end{proof}
+    \item $(\varnothing \text{ to} \sim): (\A \land \B)^\varnothing \rightarrow \A \sim \B$.
+    \begin{proof}
+        $(\A \land \B)^\varnothing$ means that $\!(\A \land \B \nearrow \sigma)$ and $\!(\A \land \B \nearrow \overline{\sigma})$. This further means that $[\A \land \B]^{+} \cap [\sigma]^{+} = \emptyset$ and $[\A \land \B]^{+} \cap [\overline{\sigma}]^{+} = \emptyset$. By totality, it must be that $\A \land \B \sim \varnothing$, i.e. $c \in [\A \land \B]^{+} \sim_{\sigma,\overline{\sigma}}$. Consider now $\A$ and $\B$. If they are of different polarities (w.l.o.g.,  $c \in [\A]^{+}$ and $c\in [\sigma]^{+}$ and $c’ \in [\B]^{+}$ and $c’ \in [\overline{\sigma}]^{+}$) then (i) of $\A \succeq \B$ and $\B \succeq \A$ is satisfied. If they are of the same polarities (w.l.o.g.,  $c \in [\A]^{+}$ and $c\in [\sigma]^{+}$ and $c’ \in [\B]^{+}$ and $c’ \in [\sigma]^{+}$), then (iii) of $\A \succeq \B$ and $\B \succeq \A$  is satisfied. It cannot be that just one of them is polarized, since otherwise, either $\!(\A \land \B \nearrow \sigma)$ or $\!(\A \land \B \nearrow \overline{\sigma})$ would not hold because of empty baseline. Last case: they are both unpolarized, i.e. $c \in [\A ]^{+}, c’ \in [\B ]^{+} \sim_{\sigma,\overline{\sigma}}$.In that case, (ii) of $\A \succeq \B$ and $\B \succeq \A$  is satisfied. So either way, $\A \succeq \B$ and $\B \succeq \A$ and thus $\A \sim \B$, as desired.
+        \end{proof}
+\end{enumerate}
+
+To note is that the following, more general versions of $(\succ \text{LExt})$ and $(\succ \text{RExt})$, i.e. $(\succ \text{LExt}): \A \succeq \B \leftrightarrow \C \succeq \B, \text{when } \A \VvdashR\Vvdash \C$ and $(\succ \text{RExt}): : \A \succeq \B \leftrightarrow \A \succeq \C, \text{when } \B \VvdashR\Vvdash \C$ can be obtained. Also, note that the axiom ($\varnothing$Add) from the paper can be obtained by applying ($\!$Add) on both $\sigma$ and $\overline{\sigma}$. Similarly, the original ($\nearrow$Neg) can be obtained by applying the new ($\nearrow$Neg) and ($\!$Neg$\nearrow$). 
+
